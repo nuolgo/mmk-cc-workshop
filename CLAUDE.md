@@ -41,6 +41,41 @@ mmk youtube videotype <youtube-url>
 - `mmk paymint ...` — 사용 불가
 - `mmk threads ...` — 사용 불가
 
+## 한국 증시 유튜브 모니터링 시스템
+
+### 개요
+
+한국 증시 관련 유튜브 채널(삼프로TV, 슈카월드, 한국경제TV)에서 새 영상을 자동 감지하고, 시황 브리핑/종목 분석/경제 뉴스 관련 영상만 필터링하여 AI 요약 → Slack 알림 → Notion 저장을 수행합니다.
+
+### 사용 가능한 커맨드
+
+- `/monitor` — 메인 모니터링 실행 (새 영상 감지 → 요약 → Slack + Notion)
+- `/setup-notion-db` — Notion 데이터베이스 초기 생성 (최초 1회)
+- `/summarize-video <youtube-url>` — 단일 영상 자막 추출 및 요약
+
+### 자동 스케줄링
+
+```
+/loop 1h /monitor
+```
+위 명령으로 1시간마다 자동 모니터링을 실행합니다.
+
+### 프로젝트 구조
+
+- `config/channels.json` — 모니터링 대상 채널 + 필터 키워드 설정
+- `scripts/fetch_new_videos.py` — YouTube RSS 피드 파싱 + 새 영상 감지
+- `scripts/mark_processed.py` — 처리 완료 영상 ID 기록
+- `data/processed_videos.json` — 처리 완료 영상 상태 저장
+- `.claude/commands/monitor.md` — 메인 모니터링 커맨드
+- `.claude/commands/setup-notion-db.md` — Notion DB 생성 커맨드
+- `.claude/commands/summarize-video.md` — 영상 요약 커맨드
+
+### 외부 연동
+
+- **Slack**: MCP 도구 (`slack_send_message`, `slack_search_channels`) 사용
+- **Notion**: MCP 도구 (`notion-create-pages`, `notion-create-database`, `notion-search`) 사용
+- **YouTube**: mmk CLI (`mmk youtube transcript/metadata`) + RSS 피드 사용
+
 ## 세션 시작 시
 
 세션이 시작되면 `.claude/scripts/check-env.sh` 스크립트가 자동 실행되어 환경 정보를 출력합니다:

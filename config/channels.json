@@ -1,0 +1,23 @@
+{
+  "channels": [
+    {
+      "name": "삼프로TV",
+      "channel_id": "UChlv4GSd7OQl3js-jkLOnFA",
+      "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChlv4GSd7OQl3js-jkLOnFA"
+    },
+    {
+      "name": "슈카월드",
+      "channel_id": "UCsJ6RuBiTVWRX156FVbeaGg",
+      "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsJ6RuBiTVWRX156FVbeaGg"
+    },
+    {
+      "name": "한국경제TV",
+      "channel_id": "UC6RN3c9CMHTL-5YfBLvwe_g",
+      "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6RN3c9CMHTL-5YfBLvwe_g"
+    }
+  ],
+  "filters": {
+    "keywords": ["시황", "브리핑", "종목", "분석", "추천", "경제", "뉴스", "요약", "전망", "마감", "마켓", "코스피", "코스닥", "증시", "주식"],
+    "categories": ["시황 브리핑", "종목 분석", "경제 뉴스 요약"]
+  }
+}
